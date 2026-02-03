@@ -1,34 +1,38 @@
 def summarize_ticket(ticket_text: str) -> dict:
     """
-    Generate a concise, structured summary of a support ticket.
-    AI-assisted (logic-first, can be replaced with LLM later).
+    AI-assisted ticket summarization (simulated).
+    Output is recommendation-only and deterministic.
     """
-    summary = {
-        "core_issue": "",
-        "affected_component": "",
-        "urgency": "Normal"
+    
+    text = ticket_text.lower()
+
+    if "order" in text or "delivery" in text:
+        return {
+            "core_issues": "Order delivery delay",
+            "afffected_components": "Logistics / Delivery",
+            "urgency": "Normal",
+            "confidence": "Medium"
+        }
+
+    if "loan" in text or "status" in text:
+        return {
+            "core_issues": "Loan status inquiry",
+            "afffected_components": "Loan Processing System",
+            "urgency": "Normal",
+            "confidence": "High"
+        }
+
+    if "login" in text or "password" in text:
+        return {
+            "core_issues": "User login failure",
+            "afffected_components": "Authentication Service",
+            "urgency": "High",
+            "confidence": "High"
+        }
+
+    return {
+        "core_issue": "Unclear issue",
+        "affected_component": "Unknown",
+        "urgency": "Normal",
+        "confidence": "Low"
     }
-
-    text_lower = ticket_text.lower()
-
-    if "not delivered" in text_lower or "delivery" in text_lower:
-        summary["core_issue"] = "Order delivery delay"
-        summary["affected_component"] = "Logistics / Delivery"
-
-    elif "loan" in text_lower:
-        summary["core_issue"] = "Loan status inquiry"
-        summary["affected_component"] = "Loan Processing System"
-    
-    elif "login" in text_lower or "password" in text_lower:
-        summary["core_issue"] = "User login failure"
-        summary["affected_component"] = "Authentication Service"
-    
-    else:
-        summary["core_issue"] = "General Support inquiry"
-        summary["affected_component"] ="Unknown"
-
-    if "urgent" in text_lower or "immediately" in text_lower:
-        summary["urgency"] = "High"
-
-    return summary
-
