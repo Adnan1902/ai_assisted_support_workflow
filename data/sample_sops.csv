@@ -1,0 +1,5 @@
+sop_id,title,category,description,keywords,resolution_steps
+SOP_001,Loan Status Check,SOP,Check loan status using user ID,"loan,status,user id,account","Call loan-status API and return status"
+SOP_002,Order Delivery ETA,FAQ,Provide delivery timeline for orders,"delivery order,eta,shipping","Refer ro standard delivery SLA table"
+SOP_003,Password Reset,SOP,Reset user password,"password,reset,login","Trigger password reset workflow"
+

@@ -1,7 +1,7 @@
-ticket_id,ticket_text
-T001,"User reports order not delivered even after 7 days. Order ID provided."
-T002,"Customer asking for loan application status using user ID."
-T003,"User unable to login after password reset, seeing error code 401."
+ticket_id,description
+TCK_001,"Hey I want to know my loan status using my user ID"
+TCK_002,"When will my order be delivered?."
+TCK_003,"Unable to login, need password reset."
 
 
 
